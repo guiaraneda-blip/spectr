@@ -1,0 +1,23 @@
+# Nmap 7.98 scan initiated Thu Dec  3 12:00:00 2026 as: nmap -sV -oN nmap_varios_hosts.txt 192.0.2.10-12
+Nmap scan report for objetivo.example (192.0.2.10)
+Host is up (0.0010s latency).
+Not shown: 996 closed tcp ports (reset)
+PORT    STATE    SERVICE     VERSION
+21/tcp  open     ftp         vsftpd 2.3.4
+22/tcp  open     ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+80/tcp  open     http        Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+139/tcp filtered netbios-ssn
+
+Nmap scan report for 192.0.2.11
+Host is up (0.0012s latency).
+All 1000 scanned ports on 192.0.2.11 are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+
+Nmap scan report for 192.0.2.12
+Host is up (0.0011s latency).
+Not shown: 999 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+3306/tcp open  mysql   MySQL 5.0.51a-3ubuntu5
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Dec  3 12:00:09 2026 -- 3 IP addresses (3 hosts up) scanned in 9.01 seconds
