@@ -1,0 +1,8 @@
+# Masscan 1.3.2 scan initiated Thu Dec  3 12:00:00 2026
+# Ports scanned: TCP(65535;1-65535) UDP(0;) SCTP(0;) PROTOCOLS(0;)
+Timestamp: 1796313600	Host: 192.0.2.10 ()	Ports: 22/open/tcp//ssh//
+Timestamp: 1796313601	Host: 192.0.2.10 ()	Ports: 80/open/tcp//http//
+Timestamp: 1796313602	Host: 192.0.2.10 ()	Ports: 23/closed/tcp//telnet//
+Timestamp: 1796313603	Host: 192.0.2.20 ()	Ports: 53/open/udp//domain//
+Host: 192.0.2.10 ()	Port: 80	Service: http	Banner: Apache/2.2.8 (Ubuntu) DAV/2
+# Masscan done at Thu Dec  3 12:01:00 2026
