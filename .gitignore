@@ -5,3 +5,4 @@ __pycache__/
 spectr_report_*.txt
 test_scan.txt
 .env
+.pytest_cache/

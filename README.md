@@ -13,7 +13,7 @@ SPECTR is a CLI cybersecurity tool that parses Nmap and Masscan output files and
 - Detects available Metasploit modules
 - Maps nmap service names for better CVE/exploit results
 - Suggests post-exploitation next steps per service
-- Bilingual interface: Spanish / English
+- Bilingual interface: Spanish / English (CVE descriptions are translated only with `--lang es`)
 - Saves reports to .txt with --report flag
 
 ---
@@ -69,8 +69,21 @@ SPECTR is a CLI cybersecurity tool that parses Nmap and Masscan output files and
 
 ## Workflow (Masscan)
 
-    masscan <target> -p1-65535 --rate=1000 > scan.txt
+    masscan <target> -p1-65535 --rate=1000 -oG scan.txt
     python spectr.py scan.txt --masscan --lang en --report
+
+Both masscan formats are supported: grepable (`-oG`) and console output (`> scan.txt`).
+
+`scan.txt` in this repo is a fictional example (192.0.2.10 is a documentation-only IP, RFC 5737).
+
+---
+
+## Tests
+
+    pip install -r requirements-dev.txt
+    pytest
+
+The tests cover the Nmap and Masscan parsers and the `--lang` option. They make no network calls: NVD and the translator are mocked, and sockets are blocked.
 
 ---
 

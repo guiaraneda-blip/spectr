@@ -10,8 +10,13 @@ import subprocess
 import sys
 import os
 import tempfile
-import re
 from datetime import datetime
+
+# El parser de masscan vive en SPECTR; lo reutilizamos en vez de duplicar el regex.
+SPECTR_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SPECTR_ROOT not in sys.path:
+    sys.path.insert(0, SPECTR_ROOT)
+from parser.masscan_parser import MasscanParser  # noqa: E402
 
 # ── Colores ANSI simples para no depender de rich antes de importar SPECTR ──
 CYAN  = "\033[96m"
@@ -46,21 +51,11 @@ def run_masscan(target: str, rate: int, output_file: str):
         error("masscan no encontrado. Instala con: sudo apt install masscan")
 
 def parse_masscan_ports(output_file: str) -> dict:
-    """Retorna {ip: [puerto, ...]} desde output masscan grepable."""
-    hosts = {}
-    try:
-        with open(output_file, "r") as f:
-            for line in f:
-                match = re.match(
-                    r"Discovered open port (\d+)/(tcp|udp) on (\d+\.\d+\.\d+\.\d+)",
-                    line.strip()
-                )
-                if match:
-                    port, _, ip = match.group(1), match.group(2), match.group(3)
-                    hosts.setdefault(ip, []).append(port)
-    except FileNotFoundError:
+    """Retorna {ip: [puerto, ...]} desde output masscan grepable (-oG)."""
+    if not os.path.isfile(output_file):
         error(f"No se encontró output de masscan: {output_file}")
-    return hosts
+    hosts = MasscanParser(output_file).parse()
+    return {host["ip"]: [p["port"] for p in host["ports"]] for host in hosts}
 
 def run_nmap(hosts: dict, output_file: str):
     log(f"[2/3] Lanzando nmap con service detection...")

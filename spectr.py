@@ -99,7 +99,7 @@ def main():
 
             # Buscar CVEs
             console.print(f"[dim]  Searching CVEs for {service} {version}...[/dim]")
-            cves = search_cves(service, version)
+            cves = search_cves(service, version, lang=args.lang)
 
             # Buscar exploits
             console.print(f"[dim]  Searching exploits for {service} {version}...[/dim]")
